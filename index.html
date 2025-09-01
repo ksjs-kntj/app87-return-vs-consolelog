@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app87-return-vs-consolelog</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff); /* 涼しげなブルーグラデーション */
+      color: #2c3e50;
+    }
+    h1 {
+      margin: 40px 0 10px;
+      font-size: 28px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 360px;
+      margin-top: 20px;
+    }
+    input {
+      width: 85%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    input:focus {
+      border-color: #3498db;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #3498db;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: #2980b9;
+      transform: scale(1.05);
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f4f9ff;
+      display: inline-block;
+      min-width: 240px;
+      border: 2px solid #3498db;
+    }
+    h2 {
+      margin-top: 40px;
+      font-size: 20px;
+    }
+    ul.explanation {
+      text-align: left;
+      max-width: 360px;
+      margin: 20px auto 0;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>app87-return-vs-consolelog ✨</h1>
+  <div class="card">
+    <input id="textInput" type="text" placeholder="文字を入力してください" />
+    <button id="btn">実行</button>
+    <p id="result">ここに結果が表示されます</p>
+  </div>
+
+  <h2>📖 このアプリの仕組み</h2>
+  <ul class="explanation">
+    <li><strong>return型関数</strong>：入力を加工して値を返す（画面は直接更新しない）</li>
+    <li><strong>副作用型（textContent）</strong>：返ってきた値を画面に表示</li>
+    <li><strong>console.log</strong>：同じ値を裏でログ出力（開発者確認用）</li>
+  </ul>
+
+  <script>
+    /*---- DOM参照 ---------------------------*/
+    // TODO: 入力欄, ボタン, 結果表示を参照する
+    const textInputEl = document.getElementById('textInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義 ---------------------------*/
+    // TODO: 引数を受け取り「🌟◯◯🌟」に加工して返す（return型）
+    const processingFunc = (processingValue) => {
+      if (processingValue === '') {
+        return "⚠️ 文字を入力してください。";
+      } else {
+        return `🌟 ${processingValue} 🌟`;
+      }
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    // TODO: 入力値を取得 → 関数に渡す → 戻り値を画面に表示
+    // TODO: 同じ値を console.log に出力（裏ログ）
+    const mainFunc = () => {
+      const textInputValue = textInputEl.value;
+      const executionValue = processingFunc(textInputValue);
+      resultEl.textContent = executionValue;
+
+      console.log(executionValue);
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたら mainFunc を実行
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
